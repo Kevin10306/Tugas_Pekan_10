@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+src/generated
+*.tsbuildinfo
+backend/src/generated
+backend/.claude
+backend/.agents
+backend/CLAUDE.md
+backend/AGENTS.md

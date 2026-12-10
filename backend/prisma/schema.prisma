@@ -1,0 +1,30 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum StatusPresensi {
+  Hadir
+  Izin
+  Sakit
+  Alpa
+}
+
+model Mahasiswa {
+  id         Int            @id @default(autoincrement())
+  nama       String
+  nim        String
+  kelas      String
+  status     StatusPresensi
+  tanggal    DateTime       @db.Date
+  keterangan String?        @db.VarChar(200)
+
+  // NIM yang sama tidak boleh dicatat dua kali pada tanggal yang sama
+  @@unique([nim, tanggal])
+}
